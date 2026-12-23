@@ -1,0 +1,240 @@
+/* ==========================================================================
+   العتبة: البابان ثم الستائر
+   ========================================================================== */
+.threshold{
+  position:fixed; inset:0; z-index:100;
+  perspective:1100px;
+  perspective-origin:50% 46%;
+  overflow:hidden;
+  transition:opacity .55s ease;
+  will-change:opacity;
+}
+.threshold.is-gone{opacity:0; pointer-events:none}
+
+/* ---------- الستائر (تحت البابين) ---------- */
+.curtain{position:absolute; top:0; left:0; right:0; height:58svh; overflow:hidden; z-index:1}   /* بلا خلفية: الصفحة تُرى من الفرجة حين تنفرج الستائر */
+.curtain__panel{
+  position:absolute; top:0; bottom:0; width:54%;
+  will-change:transform, opacity;
+  transform:translateZ(0);
+  background-color:#e7ddcd;
+  /* من أعلى لأسفل: خيط الورد على الحافة الخارجية، حاشية اللؤلؤ في الأسفل، ثنيات القماش، ثم نسيج الكتان نفسه */
+  background-image:
+    url("vine.webp"),
+    url("pearlband.svg"),
+    linear-gradient(90deg, rgba(58,50,34,.36) 0%, rgba(58,50,34,0) 8%, rgba(255,251,242,.50) 22%, rgba(118,102,72,.12) 40%, rgba(255,252,246,.44) 56%, rgba(108,94,66,.14) 76%, rgba(58,50,34,.40) 100%),
+    repeating-linear-gradient(90deg, rgba(255,252,244,.26) 0 24px, rgba(122,106,76,.10) 24px 50px, rgba(255,250,240,.16) 50px 82px, rgba(96,84,58,.13) 82px 112px),
+    url("linen-tile.webp");
+  background-size:34px auto, 24px 13px, auto, auto, 280px 280px;
+  background-position:left top, left bottom, 0 0, 0 0, 0 0;
+  background-repeat:repeat-y, repeat-x, no-repeat, no-repeat, repeat;
+}
+.curtain__panel--r{
+  background-image:
+    url("vine.webp"),
+    url("pearlband.svg"),
+    linear-gradient(270deg, rgba(58,50,34,.36) 0%, rgba(58,50,34,0) 8%, rgba(255,251,242,.50) 22%, rgba(118,102,72,.12) 40%, rgba(255,252,246,.44) 56%, rgba(108,94,66,.14) 76%, rgba(58,50,34,.40) 100%),
+    repeating-linear-gradient(90deg, rgba(255,252,244,.26) 0 24px, rgba(122,106,76,.10) 24px 50px, rgba(255,250,240,.16) 50px 82px, rgba(96,84,58,.13) 82px 112px),
+    url("linen-tile.webp");
+  background-position:right top, right bottom, 0 0, 0 0, 0 0;
+}
+.curtain__panel::before{
+  content:""; position:absolute; top:0; bottom:0; width:30px; z-index:2;
+}
+.curtain__panel--l::before{right:0; background:linear-gradient(90deg, rgba(72,62,42,0), rgba(72,62,42,.22))}
+.curtain__panel--r::before{left:0; background:linear-gradient(270deg, rgba(72,62,42,0), rgba(72,62,42,.22))}
+.curtain__panel::after{
+  content:""; position:absolute; top:0; bottom:0; width:10px;
+  background-image:radial-gradient(circle at 32% 26%, rgba(255,255,255,.98) 0 1.5px, rgba(255,255,255,0) 2.6px),radial-gradient(circle at 36% 32%,
+    #fffdf9 0 13%, #f8f1e1 28%, #eae1cc 50%, #d0c4aa 72%, #a89c83 92%, #8b8168 100%);
+  background-size:10px 10px, 10px 10px; background-repeat:repeat-y; background-position:center;
+}
+.curtain__panel--l{left:0; transform-origin:0% 50%}
+.curtain__panel--r{right:0; transform-origin:100% 50%}
+.curtain__panel--l::after{right:-5px}
+.curtain__panel--r::after{left:-5px}
+
+.valance{
+  position:absolute; top:0; left:-2%; right:-2%;
+  height:clamp(96px,15vh,170px);
+  background:url("valance.svg") center top / 100% 100% no-repeat;
+  z-index:3;
+  filter:drop-shadow(0 10px 14px rgba(70,60,40,.18));
+}
+.valance__rod{
+  position:absolute; top:-9px; left:0; right:0; height:7px; border-radius:4px;
+  background:linear-gradient(180deg,var(--gold-l),var(--gold) 45%,var(--gold-d));
+  box-shadow:0 2px 6px rgba(80,60,20,.35);
+  z-index:4;
+}
+
+/* ---------- البابان ---------- */
+.doors{position:absolute; inset:0; z-index:2; transform-style:preserve-3d}
+.door{
+  position:absolute; top:0; bottom:0; width:50%;
+  transform-style:preserve-3d;
+  will-change:transform;
+  backface-visibility:hidden;
+  box-shadow:0 0 40px rgba(20,24,16,.35);
+}
+.door--l{left:0; transform-origin:0% 50%}
+.door--r{right:0; transform-origin:100% 50%}
+/* ظل يظهر مع الدوران ليقول إن النصف يبتعد في العمق */
+.door::after{
+  content:""; position:absolute; inset:0; pointer-events:none; z-index:3;
+  opacity:0; transition:opacity .7s ease;
+}
+.door--l::after{background:linear-gradient(270deg, rgba(26,28,18,.78), rgba(26,28,18,0) 40%)}
+.door--r::after{background:linear-gradient(90deg, rgba(26,28,18,.78), rgba(26,28,18,0) 40%)}
+.is-opening .door::after{opacity:1}
+.door__face{
+  position:absolute; inset:0;
+  overflow:hidden;
+  background-color:var(--sage);
+  background-image:
+    repeating-linear-gradient(0deg, rgba(255,255,255,.03) 0 1px, rgba(255,255,255,0) 1px 5px),
+    repeating-linear-gradient(0deg, rgba(40,45,30,.03) 0 .7px, rgba(40,45,30,0) .7px 7px),
+    radial-gradient(90% 46% at 50% -6%, rgba(255,255,255,.20), rgba(255,255,255,0) 64%),
+    radial-gradient(120% 60% at 50% 108%, rgba(28,34,20,.34), rgba(28,34,20,0) 66%),
+    linear-gradient(180deg, #9d9f88 0%, #8f9179 34%, #83856d 72%, #777963 100%);
+}
+.door__art{
+  position:absolute; top:0; height:100%; width:200%; max-width:none;
+  object-fit:cover; object-position:center;
+  display:block; opacity:0; transition:opacity .35s ease;
+}
+.door--l .door__art{left:0}
+.door--r .door__art{right:0}
+.doors[data-fit="contain"] .door__art{object-fit:contain}
+/* حين تكون الصورة حاضرة: التطريز هو الغلاف، وتفاصيل القماش تُخفى */
+.doors.has-art .door__art{opacity:1}
+.doors.has-art .door__face{background-image:none}
+.doors.has-art .door__face::after{opacity:0}
+.doors.has-art .door__crease,
+.doors.has-art .door__edge,
+.doors.has-art .door__foot,
+.doors.has-art .door__seam{opacity:0}
+.doors.has-art::after{opacity:0}            /* لا خط في الوصلة: الصورة متصلة */
+.doors.has-art .door{box-shadow:none}        /* ظل الباب يقع على النصف الآخر فيقطع الصورة */
+.doors.has-art.is-opening .door{box-shadow:0 0 40px rgba(20,24,16,.35)}
+.door__face::after{
+  content:""; position:absolute; inset:0; mix-blend-mode:soft-light; opacity:.75;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.62' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='.55'/%3E%3C/svg%3E");
+  background-size:160px 160px;
+}
+
+/* شريط اللؤلؤ على حرف الباب الداخلي */
+.door__seam{
+  position:absolute; top:0; bottom:0; width:9px;
+  background-color:rgba(120,96,58,.35);
+  background-image:
+    radial-gradient(circle at 30% 24%, #ffffff 0 .9px, rgba(255,255,255,0) 1.8px),
+    radial-gradient(circle at 38% 34%, #fffdf9 0 16%, #f9f2e3 32%, #ece3cf 54%, #cec2a8 76%, #9c9079 96%, #7d735e 100%),
+    radial-gradient(circle at 50% 94%, rgba(60,54,40,.5) 0 26%, rgba(60,54,40,0) 60%);
+  background-size:9px 9px, 9px 9px, 9px 9px;
+  background-repeat:repeat-y; background-position:center;
+  z-index:2;
+}
+.door--l .door__seam{right:-4px}
+.door--r .door__seam{left:-4px}
+/* الخيط الذهبي الذي يمر في اللؤلؤ */
+.door--l .door__seam::after,.door--r .door__seam::after{
+  content:""; position:absolute; top:0; bottom:0; left:50%; width:1px; transform:translateX(-50%);
+  background:linear-gradient(180deg,rgba(179,131,76,.2),rgba(138,95,51,.85),rgba(179,131,76,.2));
+  z-index:-1;
+}
+/* الفتحة الداكنة بين البابين */
+.doors::after{
+  content:""; position:absolute; top:0; bottom:0; left:50%; width:3px; transform:translateX(-50%);
+  background:linear-gradient(180deg,rgba(24,28,18,.55),rgba(24,28,18,.75));
+  z-index:1;
+  transition:opacity .4s;
+}
+.is-opening .doors::after{opacity:0}
+
+/* ---------- اللوحة: النوع وحده (احتياطي إن جاءت الحروف داخل الصورة) ---------- */
+.plaque{
+  pointer-events:none;
+  position:absolute; top:50%; left:50%;
+  width:62%;
+  transform:translate(-50%,-50%) translateZ(40px);
+  z-index:5;
+  will-change:transform,opacity;
+  display:none;
+  text-align:center;
+}
+.doors.is-lettering-code .plaque{display:block}
+.plaque__plate{
+  position:relative;
+  display:flex; flex-direction:column; align-items:center; justify-content:center;
+  gap:.28em;
+  padding:0;
+}
+.plaque__names{
+  font-family:var(--serif);
+  font-weight:500;
+  font-size:clamp(.95rem,4.6vw,1.35rem);
+  letter-spacing:.11em;
+  text-transform:uppercase;
+  direction:ltr;
+  line-height:1.15;
+  color:#b3834c;
+  background:linear-gradient(180deg,#e6c69b 0%,#c2925a 42%,#8a5f33 60%,#d0a56d 100%);
+  -webkit-background-clip:text; background-clip:text;
+  -webkit-text-fill-color:transparent;
+  filter:drop-shadow(0 1px 0 rgba(255,255,255,.55)) drop-shadow(0 1px 2px rgba(120,90,45,.35));
+  white-space:nowrap;
+}
+.plaque__names em{
+  font-style:italic; font-weight:400; font-size:.58em;
+  padding:0 .1em; -webkit-text-fill-color:transparent;
+}
+.plaque__sub{
+  font-family:var(--serif);
+  font-size:clamp(.42rem,1.6vw,.55rem); letter-spacing:.32em; text-transform:uppercase;
+  color:rgba(150,108,62,.85); direction:ltr;
+  text-shadow:0 1px 0 rgba(255,255,255,.45);
+}
+
+/* زر الفتح: يغطي البابين */
+.doors__btn{
+  position:absolute; left:0; right:0; top:0; bottom:0; z-index:6;
+  background:transparent; border:0; cursor:pointer;
+  display:flex; align-items:flex-end; justify-content:center;
+  padding-bottom:clamp(30px,8vh,70px);
+  font-family:var(--naskh); font-size:.82rem; color:rgba(255,253,244,.92);
+  letter-spacing:.04em;
+  -webkit-tap-highlight-color:transparent;
+}
+.doors__btn span{
+  display:inline-flex; align-items:center; gap:.9em;
+  font-family:var(--naskh); font-size:clamp(.98rem,4.3vw,1.1rem); line-height:1.2;
+  color:#6f5330; letter-spacing:.05em; font-weight:500;
+  text-shadow:0 1px 0 rgba(255,253,246,.9), 0 2px 8px rgba(120,96,58,.22);
+  padding:0; border:0; border-radius:0; background:none; backdrop-filter:none;
+  transition:opacity .4s, transform .4s;
+  animation:hint 5.2s ease-in-out infinite;
+}
+/* خيط ذهبي رفيع على جانبي الكلمة */
+.doors__btn span::before,.doors__btn span::after{
+  content:""; width:clamp(28px,7vw,46px); height:1px;
+  background:linear-gradient(90deg, rgba(176,132,84,0), rgba(176,132,84,.95));
+  box-shadow:0 1px 0 rgba(255,252,242,.5);
+}
+.doors__btn span::after{
+  background:linear-gradient(270deg, rgba(176,132,84,0), rgba(176,132,84,.95));
+}
+@keyframes hint{0%,100%{opacity:.72}50%{opacity:1}}
+.is-opening .doors__btn span{animation:none;opacity:0;transform:translateY(6px)}
+
+/* حدود اللؤلؤ: حافة يسار ويمين وأسفل الستارة */
+.curtain__bead{position:absolute; z-index:5; pointer-events:none;
+  background-image:radial-gradient(circle at 34% 30%, #fffdf9 0 13%, #f8f1e1 30%, #eae1cc 52%, #d0c4aa 74%, #a89c83 94%, #8b8168 100%);
+  background-size:11px 11px; background-repeat:repeat; background-position:center}
+.curtain__bead--l,.curtain__bead--r{top:0;bottom:0;width:9px;background-size:9px 9px;background-repeat:repeat-y}
+.curtain__bead--l{left:0} .curtain__bead--r{right:0}
+.curtain__bead--b{left:0;right:0;bottom:0;height:9px;background-size:9px 9px;background-repeat:repeat-x}
+
+/* الأسماء لا تظهر حتى تنصرف الستائر تمامًا، فلا يعبرها خيط ولا حاشية */
+#hero{transition:opacity .55s ease}
+html.is-opening:not(.is-open) #hero{opacity:0}
